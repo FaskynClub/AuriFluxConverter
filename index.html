@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuriFlux Converter v2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎧 AuriFlux Converter v2</h1>
+        <p>Transcribe audios y videos 100% offline con Vosk WASM</p>
+
+        <!-- Subir archivo -->
+        <label class="upload-label">
+            1) Selecciona archivo (audio/video, máx. 1 GB)
+            <input type="file" id="fileInput" accept="audio/*,video/*">
+        </label>
+        <p id="fileName">Ningún archivo seleccionado</p>
+
+        <!-- Cargar modelo -->
+        <label class="upload-label">
+            2) Selecciona modelo Vosk (.zip o .tar.gz)
+            <input type="file" id="modelInput" accept=".zip,.tar.gz">
+        </label>
+
+        <!-- Botones de acción -->
+        <div class="buttons">
+            <button id="loadModelBtn">⚡ Cargar modelo</button>
+            <button id="loadFFmpegBtn">🎥 Cargar FFmpeg</button>
+            <button id="extractAudioBtn">🔊 Extraer audio (si es video)</button>
+            <button id="transcribeBtn">📝 Transcribir y generar PDF</button>
+        </div>
+
+        <!-- Barra de progreso -->
+        <div class="progress-container">
+            <progress id="progressBar" value="0" max="100"></progress>
+            <span id="progressText">0%</span>
+        </div>
+
+        <!-- Estado -->
+        <p id="status">Estado: esperando acciones...</p>
+
+        <!-- Registro -->
+        <div class="log-container">
+            <h3>Registro</h3>
+            <pre id="log"></pre>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
